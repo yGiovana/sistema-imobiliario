@@ -1,0 +1,12 @@
+# Python
+__pycache__/
+*.pyc
+.venv/
+
+# Dados salvos pelo sistema (podem ter dados de clientes)
+dados.json
+*.tmp
+
+# IDEs
+.idea/
+.vscode/
