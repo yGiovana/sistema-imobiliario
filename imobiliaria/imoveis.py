@@ -12,8 +12,6 @@ class Status(Enum):
 
 
 class Imovel(ABC):
-    """Base de todos os imóveis. Não pode ser instanciada diretamente."""
-
     tipo = "Imóvel"
 
     def __init__(self, codigo, endereco, bairro, area, valor_venda=None, valor_aluguel=None):
@@ -69,10 +67,9 @@ class Imovel(ABC):
 
     @abstractmethod
     def detalhes(self):
-        """Texto com as características próprias de cada tipo."""
+        pass
 
     def custo_mensal(self):
-        """Quanto o inquilino paga por mês. Subclasses podem somar taxas."""
         return self.valor_aluguel
 
     def vender(self):
@@ -123,8 +120,6 @@ class Apartamento(Imovel):
 
 
 class Terreno(Imovel):
-    """Neste sistema, terrenos só podem ser vendidos."""
-
     tipo = "Terreno"
 
     def __init__(self, codigo, endereco, bairro, area, murado=False, **valores):

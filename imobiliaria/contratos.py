@@ -19,12 +19,6 @@ def somar_meses(data, meses):
 
 
 class Contrato(ABC):
-    """Liga um imóvel, um cliente e um corretor.
-
-    O valor é copiado do imóvel na assinatura: se o preço do imóvel mudar
-    depois, o contrato continua com o valor combinado.
-    """
-
     tipo = "Contrato"
 
     def __init__(self, codigo, imovel, cliente, corretor, valor, data):
@@ -37,7 +31,7 @@ class Contrato(ABC):
 
     @abstractmethod
     def comissao(self):
-        """Valor que o corretor recebe pelo contrato."""
+        pass
 
     def __str__(self):
         return (f"[{self.codigo}] {self.tipo} - {self.imovel.tipo} em {self.imovel.endereco} "
@@ -92,11 +86,9 @@ class ContratoAluguel(Contrato):
         return self.encerrado_em is None
 
     def comissao(self):
-        """A comissão do aluguel é o valor do primeiro mês."""
         return arredondar(self.valor)
 
     def multa(self, data):
-        """Multa por sair antes do fim, proporcional aos dias que faltam."""
         dias_restantes = max((self.fim - data).days, 0)
         dias_totais = (self.fim - self.data).days
         return arredondar(self.valor * self.ALUGUEIS_DE_MULTA * dias_restantes / dias_totais)

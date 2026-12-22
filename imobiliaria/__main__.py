@@ -9,7 +9,6 @@ NOME = "Imobiliária"
 
 
 def criar_exemplo():
-    """Dados fictícios para experimentar o sistema."""
     imob = Imobiliaria(NOME)
     imob.cadastrar_imovel(Casa, endereco="Rua das Flores, 10", bairro="Centro", area=120,
                           quartos=3, tem_quintal=True, valor_venda="350000", valor_aluguel="1800")

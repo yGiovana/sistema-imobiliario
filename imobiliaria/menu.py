@@ -12,7 +12,6 @@ def formatar_real(valor):
 
 
 def converter_valor(texto):
-    """Aceita 1500, 1500,50, 1.500,50 e 1500.50."""
     texto = texto.replace("R$", "").strip()
     # o ponto só é separador de milhar com vírgula no texto ou grupos de três dígitos
     if "," in texto or re.fullmatch(r"\d{1,3}(\.\d{3})+", texto):
@@ -34,8 +33,6 @@ def converter_inteiro(texto):
 
 
 class Menu:
-    """Interface no terminal. Só lê e mostra dados; as regras ficam nas outras classes."""
-
     def __init__(self, imobiliaria, repositorio=None):
         self.imobiliaria = imobiliaria
         self.repositorio = repositorio

@@ -7,8 +7,6 @@ from .pessoas import Cliente, Corretor
 
 
 class Imobiliaria:
-    """Reúne os cadastros e coordena vendas e aluguéis."""
-
     def __init__(self, nome):
         self.nome = nome
         self.imoveis = {}
@@ -29,7 +27,6 @@ class Imobiliaria:
     # Cadastros
 
     def cadastrar_imovel(self, classe, **dados):
-        """Recebe a classe do imóvel (Casa, Apartamento ou Terreno) e seus dados."""
         imovel = classe(self._proximo_codigo(self.imoveis), **dados)
         self.imoveis[imovel.codigo] = imovel
         return imovel
@@ -47,7 +44,6 @@ class Imobiliaria:
     # Consultas
 
     def buscar_imoveis(self, bairro=None, aluguel_maximo=None, venda_maxima=None):
-        """Imóveis disponíveis que atendem a todos os filtros informados."""
         encontrados = []
         for imovel in self.imoveis.values():
             if not imovel.disponivel:
@@ -92,7 +88,6 @@ class Imobiliaria:
             ContratoAluguel.assinar(codigo, *partes, data or date.today(), meses))
 
     def encerrar_aluguel(self, cod_contrato, data=None):
-        """Encerra o contrato, libera o imóvel e devolve a multa."""
         contrato = self._buscar_por_codigo(self.contratos, cod_contrato, "Contrato")
         if not isinstance(contrato, ContratoAluguel):
             raise ImobiliariaErro("Só contratos de aluguel podem ser encerrados.")

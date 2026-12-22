@@ -18,12 +18,6 @@ CAMPOS_PROPRIOS = {
 
 
 class RepositorioJson:
-    """Salva e carrega a imobiliária em um arquivo JSON.
-
-    Fica separado das regras de negócio: para usar um banco de dados,
-    basta criar outra classe com os métodos salvar e carregar.
-    """
-
     def __init__(self, caminho):
         self.caminho = Path(caminho)
 
